@@ -1,0 +1,38 @@
+# {{SKILL_NAME}}
+
+A design-direction skill for AI coding agents (Claude Code and others that read `SKILL.md`). It makes landing pages{{ and product dashboards}} in a style modeled on **{{SITE}}**'s design — {{ONE_LINE_LOOK}} — for **any brand and product**. It does not copy {{SITE}}'s content or brand.
+
+## Examples
+Built by fresh agents that had only this skill and a one-paragraph brief, for three unrelated brands:
+
+| {{EX1_TITLE}} | {{EX2_TITLE}} | {{EX3_TITLE}} |
+|---|---|---|
+| ![{{EX1_TITLE}}](examples/{{EX1_FILE}}.jpg) | ![{{EX2_TITLE}}](examples/{{EX2_FILE}}.jpg) | ![{{EX3_TITLE}}](examples/{{EX3_FILE}}.jpg) |
+
+The HTML of each example is in [`examples/`](examples/).
+
+## How well does it match?
+Blind visual judges compared pages built with this skill against {{SITE}}'s real pages, ignoring brand and wording.
+Final score: **{{RAW}} / 100 raw, {{CALIBRATED}} calibrated** (the site's own pages score {{CALIBRATION}} against each other; target 90 raw or 95 calibrated). Full method, controls and every round: [VERIFICATION.md](VERIFICATION.md).
+
+## Install
+```bash
+git clone https://github.com/{{OWNER}}/{{SKILL_NAME}} ~/.claude/skills/{{SKILL_NAME}}
+```
+Then ask for a page, for example: "Build a landing page for a dental clinic called Brightsmile, teal accent, using {{SKILL_NAME}}."
+
+## What adapts and what stays
+| Changes per brand | Stays (the direction) |
+|---|---|
+| {{ADAPT_TABLE_ROWS}} |
+
+## Contents
+- `SKILL.md` — mode router, brand brief, workflow, page recipes, rules, checklist
+- `assets/` — CSS/JS foundations, page templates{{, signature artwork}}
+- `references/` — measured design rules, section patterns{{, dashboard guide}}
+- `scripts/build.py` — inlines the assets into a page
+
+## Disclaimer
+Not affiliated with or endorsed by {{SITE}}. This skill describes a visual direction in original code; it contains no {{SITE}} logos, copy, images or proprietary fonts. Use it to make your own brand look great, not to imitate {{SITE}}.
+
+License: MIT.

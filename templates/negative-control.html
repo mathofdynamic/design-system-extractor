@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Negative control for judging: a deliberately generic landing page (default system font, rounded cards with
+     shadows, blue buttons, centred everything). Judges should score it <= 60 against any distinctive reference.
+     Replace BRAND and copy with the same invented brand as the round's candidates so only the style differs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAND — The all-in-one platform</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #212529; background: #fff; line-height: 1.5; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 15px; }
+  nav { background: #f8f9fa; border-bottom: 1px solid #dee2e6; }
+  nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  nav a { color: #495057; text-decoration: none; margin-left: 20px; }
+  .brand { font-weight: 700; font-size: 20px; color: #0d6efd !important; margin: 0 !important; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 6px; background: #0d6efd; color: #fff !important; text-decoration: none; border: 0; }
+  .btn-outline { background: transparent; color: #0d6efd !important; border: 1px solid #0d6efd; }
+  .hero { text-align: center; padding: 96px 0; background: linear-gradient(135deg, #e9f2ff, #f8f9fa); }
+  .hero h1 { font-size: 44px; margin: 0 0 16px; } .hero p { font-size: 20px; color: #6c757d; margin: 0 0 28px; }
+  section { padding: 72px 0; } h2 { text-align: center; font-size: 32px; margin: 0 0 40px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); padding: 28px; background: #fff; text-align: center; }
+  .card .ic { width: 48px; height: 48px; border-radius: 50%; background: #e7f1ff; margin: 0 auto 16px; }
+  .grey { background: #f8f9fa; } .price { font-size: 36px; font-weight: 700; }
+  footer { background: #343a40; color: #adb5bd; padding: 40px 0; text-align: center; }
+</style>
+</head>
+<body>
+<nav><div class="container"><a class="brand" href="#">BRAND</a><div><a href="#">Features</a><a href="#">Pricing</a><a href="#">About</a><a class="btn" href="#">Sign up</a></div></div></nav>
+<div class="hero"><div class="container"><h1>The all-in-one platform for your team</h1><p>Plan, track and ship your work faster than ever before.</p><a class="btn" href="#">Get started</a> <a class="btn btn-outline" href="#">Learn more</a></div></div>
+<section><div class="container"><h2>Features</h2><div class="row">
+  <div class="card"><div class="ic"></div><h3>Fast</h3><p>Everything loads in an instant so your team never waits.</p></div>
+  <div class="card"><div class="ic"></div><h3>Secure</h3><p>Your data is encrypted and protected at every step.</p></div>
+  <div class="card"><div class="ic"></div><h3>Simple</h3><p>Get started in minutes with no training required.</p></div>
+</div></div></section>
+<section class="grey"><div class="container"><h2>What our customers say</h2><div class="row">
+  <div class="card"><p>"It changed how we work."</p><strong>Alex, Manager</strong></div>
+  <div class="card"><p>"We saved hours every week."</p><strong>Sam, Founder</strong></div>
+  <div class="card"><p>"The best tool we have used."</p><strong>Jo, Engineer</strong></div>
+</div></div></section>
+<section><div class="container"><h2>Pricing</h2><div class="row">
+  <div class="card"><h3>Starter</h3><div class="price">$0</div><p>For individuals</p><a class="btn" href="#">Choose</a></div>
+  <div class="card"><h3>Team</h3><div class="price">$12</div><p>For small teams</p><a class="btn" href="#">Choose</a></div>
+  <div class="card"><h3>Business</h3><div class="price">$29</div><p>For growing companies</p><a class="btn" href="#">Choose</a></div>
+</div></div></section>
+<footer><div class="container">© BRAND. All rights reserved.</div></footer>
+</body>
+</html>

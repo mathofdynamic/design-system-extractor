@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Font A/B harness. Render one candidate pairing per URL, then judge the screenshots blind against the reference hero.
+     Query: ?d=<display family>&t=<text family>&w=<display weight>&ls=<display letter-spacing em>&bg=<hex>&fg=<hex>&size=<h1 px>
+     Example: node <S>/scripts/shoot.mjs "file:///abs/path/font-ab.html?d=Archivo&t=Geist&w=450&ls=-0.025" --out fonts
+     Families must exist on Google Fonts (spaces allowed). Copy the reference's hero text into ?h= and ?p= to compare like
+     for like (this file is a test harness and is never published inside a skill). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>font A/B</title>
+<style>
+  body { margin: 0; padding: 120px 120px 80px; background: var(--bg, #fff); color: var(--fg, #161616); }
+  h1 { font-family: var(--d), sans-serif; font-weight: var(--w, 500); letter-spacing: var(--ls, -0.02em); font-size: var(--size, 56px); line-height: 1.05; margin: 0 0 28px; max-width: 980px; }
+  p { font-family: var(--t), sans-serif; font-size: 19px; line-height: 1.5; max-width: 700px; margin: 0 0 20px; opacity: .8; }
+  .small { font-size: 15px; opacity: .65; }
+  .btn { display: inline-block; margin-top: 16px; font: 500 16px var(--t), sans-serif; padding: 14px 24px; border-radius: 999px; background: var(--fg, #161616); color: var(--bg, #fff); }
+  .label { position: fixed; bottom: 16px; right: 20px; font: 12px monospace; opacity: .35; }
+</style>
+<script>
+  const q = new URLSearchParams(location.search);
+  const d = q.get('d') || 'Inter', t = q.get('t') || d;
+  const fam = [...new Set([d, t])].map(f => 'family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@300..800').join('&');
+  document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fam}&display=block">`);
+  const r = document.documentElement.style;
+  r.setProperty('--d', `"${d}"`); r.setProperty('--t', `"${t}"`);
+  if (q.get('w')) r.setProperty('--w', q.get('w'));
+  if (q.get('ls')) r.setProperty('--ls', q.get('ls') + 'em');
+  if (q.get('bg')) r.setProperty('--bg', '#' + q.get('bg').replace('#', ''));
+  if (q.get('fg')) r.setProperty('--fg', '#' + q.get('fg').replace('#', ''));
+  if (q.get('size')) r.setProperty('--size', q.get('size') + 'px');
+</script>
+</head>
+<body>
+<h1 id="h">Build, ship and scale the work that matters, all in one place</h1>
+<p id="p">A single workspace for planning, tracking and reporting. Set up in an afternoon, then grow with every team that joins.</p>
+<p class="small">Quarterly report · 24 projects · 1,280 tasks closed · Updated 3 minutes ago</p>
+<span class="btn">Get started free</span>
+<div class="label" id="lab"></div>
+<script>
+  if (q.get('h')) document.getElementById('h').textContent = q.get('h');
+  if (q.get('p')) document.getElementById('p').textContent = q.get('p');
+  document.getElementById('lab').textContent = q.get('label') || '';
+</script>
+</body>
+</html>

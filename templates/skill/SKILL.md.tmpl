@@ -1,0 +1,60 @@
+---
+name: {{SKILL_NAME}}
+description: {{ONE_PARAGRAPH: what the direction looks like in concrete visual words (frame, grid, type, colour discipline, signature motifs, buttons) for marketing pages and, if captured, dashboards; that it is modeled on {{SITE}}'s design and adapts to ANY brand; "Use when building a landing page, marketing site, product/pricing/signup page{{, or a dashboard/admin/settings UI}} and no other design system is specified, when the user wants {{SITE}}-like design, or when this skill is named. It produces the user's own brand and content in this style, never a copy of {{SITE}}." Max 1024 characters.}}
+---
+
+# {{DIRECTION_NAME}} design direction (modeled on {{SITE}})
+
+This skill gives any product a proven, high-quality design direction. It borrows **how {{SITE}} designs**: structure, rhythm, components, type, colour discipline and restraint. It does not borrow **what {{SITE}} says**. The output is always the user's brand, product, content and colour, in this style. A visitor should feel "this is as polished as {{SITE}}", never "this is {{SITE}}".
+
+## Step 0: pick the mode (every time)
+| The user wants… | Mode | Use |
+|---|---|---|
+| A page that **sells or explains**: landing, homepage, product/feature page, pricing, use-case page, waitlist/contact page | **Marketing** | `assets/{{M_CSS}}`, `assets/{{M_JS}}`, `assets/template-home.html`, `references/sections.md`, `references/design-rules.md` |
+| A screen **inside a logged-in product**: dashboard, admin, settings, analytics, billing, lists/detail of the user's records | **Dashboard** | `references/dashboard.md`, `assets/{{D_CSS}}`, `assets/{{D_JS}}`, `assets/template-dashboard.html`, `assets/template-settings.html` |
+| Both | Both | Separate files, each with its own stylesheet. Never mix the two stylesheets. |
+
+<!-- If no dashboard was captured, delete the Dashboard row and say so in one sentence. -->
+
+If ambiguous: sign-in state, account data, tables of the user's records or settings means Dashboard. Anything addressed to a prospective customer means Marketing.
+
+## Step 1: the brand brief (write it down before building)
+Extract from the request, or choose sensibly and state your choice:
+- **Brand:** name, logo (theirs, or a simple abstract mark + wordmark) and **one accent colour**, set once in the template's BRAND block (`{{ACCENT_VAR}}`). Every tint, glow, panel, focus ring and button shade derives from it. {{ACCENT_CONSTRAINT: e.g. "must be saturated and mid-light so white text reads on it"}}
+- **Product and domain:** what it does, for whom, in which field.
+- **Audience and voice:** {{VOICE_RULE measured from the reference, generalised: e.g. "short declarative headlines, numbers over adjectives"}}.
+- **Information architecture:** the product's real nav items, CTAs, plans and footer groups.
+
+## Step 2: build
+1. Copy `assets/template-home.html` to your output file. It is a structurally correct page with **placeholder copy and a ROLE comment on every section**. Keep the `PASTE` placeholder comments untouched and set the BRAND block.
+2. Choose a page recipe below; keep, remove, reorder or add sections from `references/sections.md` by **role**.
+3. **Rewrite every word.** No sentence from the template, the snippets or {{SITE}}'s site may survive unless it is true for this product.
+4. Pick visuals that explain **this product** (see Imagery).
+5. Run `python3 <skill-dir>/scripts/build.py your-page.html` to inline the CSS/JS/SVG. If you can't run commands, paste the asset files in place of the markers by hand.
+6. Check the result against the checklist. If you can, screenshot at 1440px and fix anything that breaks a rule.
+
+## Page recipes (top → bottom, by role)
+{{RECIPES: one line per page type found on the reference (homepage, product/feature, use-case, pricing, lead-gen, …), expressed as roles and section patterns, e.g. "header → accent hero (the promise) → [frame: signature visual + 3 pillars → social proof → …] → CTA panel → footer". Derived from the captured page anatomy.}}
+
+## Adapting to any domain
+**Changes per brand and product:** accent colour, logo, every word, nav/footer IA, plan names, the signature visual, icons, product UI shown in showcases.
+
+**Never changes (this is the direction):**
+{{INVARIANTS: 6–10 bullets: the frame/grid, the type system, the colour discipline, the signature motifs, the component shapes, the spacing rhythm. Each one concrete and checkable.}}
+
+## Imagery
+{{IMAGERY: what kinds of visuals the reference uses (product UI, diagrams, illustrations, photos, abstract patterns), how they are framed, and what to use instead for other domains (e.g. a clinic: calm photos in the same frame; a finance app: its own UI rendered in the dashboard style).}}
+
+## Restraint
+{{RESTRAINT: what the reference deliberately does NOT do (no gradients across sections, no shadows on cards, no more than one accent cell per grid…).}}
+- **Don't clone {{SITE}}:** no {{SITE}} slogans, product names, logos, customer logos or {{DOMAIN_SPECIFIC_THEMES}} unless the user's product genuinely needs them.
+
+## Non-negotiable rules
+{{RULES grouped by: Canvas and frame · Grids and cards · Typography (families, scale, weights, tracking) · Colour · Buttons and controls (including fine details such as gradients, inner highlights, text-shadows) · Header and footer · Motion · Responsive (390px behaviour). Every number comes from references/design-rules.md.}}
+
+## Checklist (run before you hand over)
+- [ ] Mode chosen; brand brief written; one accent set in the BRAND block.
+- [ ] Built from the template with the PASTE markers inlined by `scripts/build.py`.
+- [ ] No leftover template or {{SITE}} copy, names or logos.
+{{CHECKS: 8–12 concrete visual checks matching the non-negotiable rules.}}
+- [ ] Looks right at 1440px and 390px; no horizontal scroll.
